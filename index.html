@@ -110,7 +110,7 @@ function logout(){location.reload()}
 <div style="padding:15px;text-align:center"><h3>QUICK SAFE SITES</h3><button onclick="openSafe('https://www.facebook.com')">Facebook</button><button onclick="openSafe('https://www.youtube.com')">YouTube</button><button onclick="openSafe('https://www.google.com')">Google</button><button onclick="openSafe('https://www.instagram.com')">Instagram</button><button onclick="openSafe('https://www.tiktok.com')">TikTok</button><h3>SCAN PHOTO AI OR REAL</h3><input type="file" accept="image/*" onchange="scanPhoto(event)"><p id="photoResult"></p></div>
 <script>
 function openSafe(u){window.open(u,'_blank')}
-function scanNow(){let t=prompt('Paste post text or link to scan AI / REAL');if(!t)return;let s=10;let x=t.toLowerCase();['free money','claim','pin','otp','winner','haraka','send money','deepfake'].forEach(w=>{if(x.includes(w))s+=25});if(s>60)alert('AI / SCAM RISK '+s+'% Do not trust');else if(s>30)alert('SUSPICIOUS '+s+'% Check source');else alert('LIKELY REAL '+(100-s)+'% No scam signs')}
+function scanNow(){let t=prompt('Paste post text or link to scan AI / REAL');if(!t)return;let s=10;let x=t.toLowerCase();['free money','claim','pin','otp','winner','haraka','send money','deepfake'].forEach(w=>{if(x.includes(w))s+=25});s=Math.min(s,95);if(s>60)alert('AI / SCAM RISK '+s+'% Do not trust');else if(s>30)alert('SUSPICIOUS '+s+'% Check source');else alert('LIKELY REAL '+(100-s)+'% No scam signs')}
 function scanPhoto(e){let f=e.target.files[0];if(!f)return;photoResult.innerText='Scanning...';setTimeout(()=>{let s=f.size%40+20;photoResult.innerText=s>45?'AI RISK '+s+'% Check hands eyes text':'LIKELY REAL '+(100-s)+'% No strong AI signs'},1200)}
 </script>
 </body></html>
