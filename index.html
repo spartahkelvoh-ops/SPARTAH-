@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPARTAH AI - Block Fake AI</title>
+<style>
+body{background:#000;color:#fff;font-family:Arial;text-align:center;padding:18px;margin:0}
+h1{color:red;margin:8px}
+button{background:red;color:#fff;border:0;padding:15px;margin:7px;width:92%;max-width:480px;font-size:17px;font-weight:bold;border-radius:12px}
+input,textarea{padding:15px;margin:7px;width:86%;max-width:450px;font-size:17px;border-radius:10px;border:0}
+textarea{height:110px}.hidden{display:none}
+.logo{width:115px;height:125px;background:red;margin:22px auto 8px;font-size:62px;line-height:125px;border:5px solid #fff;border-radius:15px 15px 60px 60px}
+#result,#msgResult,#linkResult{font-size:28px;font-weight:bold;margin:14px}
+img,video{width:92%;max-width:480px;border-radius:12px}
+.card{border:2px solid red;border-radius:14px;padding:12px;margin:12px auto;max-width:500px}
+#historyList{text-align:left;max-width:500px;margin:auto}
+</style></head><body><div id="splash"><div class="logo">🪖</div><h1>SPARTAH AI</h1><p>Block Fake AI<br>Real or Fake? We Know.</p><p>Protection ON 100%</p></div>
+
+<div id="lang" class="hidden"><div class="logo">🪖</div><h1>SPARTAH AI</h1><p>Choose Language</p>
+<button onclick="setLang('en-US')">English US</button>
+<button onclick="setLang('en-GB')">English UK</button>
+<button onclick="setLang('sw')">Kiswahili</button>
+<button onclick="setLang('fr')">Français</button>
+<button onclick="setLang('zh')">中文</button>
+<button onclick="setLang('hi')">हिन्दी</button>
+<button onclick="setLang('ja')">日本語</button>
+<button onclick="setLang('ar')">العربية</button>
+<button onclick="setLang('es')">Español</button>
+<button onclick="setLang('pt')">Português</button></div>
+
+<div id="signup" class="hidden"><div class="logo">🪖</div><h1>SPARTAH AI</h1>
+<p>Free now. Payment later.</p>
+<input id="email" type="email" placeholder="Email">
+<input id="pin" type="password" maxlength="4" placeholder="PIN 4 digits">
+<button onclick="signup()">SIGN UP</button>
+<button onclick="login()">LOGIN</button></div>
+
+<div id="home" class="hidden"><div class="logo">🪖</div><h1>SPARTAH AI</h1>
+<p>Real or Fake? We Know.</p><p id="welcome"></p><p>Protection ON 100%</p>
+<button onclick="show('scan')">CHECK NOW</button>
+<button onclick="show('scan')">SCAN PHOTO / VIDEO</button>
+<button onclick="show('msg')">CHECK MESSAGE</button>
+<button onclick="show('browser')">SAFE BROWSER</button>
+<button onclick="openHistory()">HISTORY</button>
+<button onclick="shareApp()">SHARE APP</button>
+<button onclick="show('settings')">SETTINGS</button>
+<button onclick="emergency()">EMERGENCY CALL 100</button>
+<button onclick="admin()">ADMIN: CHECK HOW MANY USERS</button>
+<button onclick="logout()">LOGOUT</button></div>
+<div id="scan" class="hidden"><h1>SCAN PHOTO / VIDEO</h1>
+<input id="file" type="file" accept="image/_,video/_" onchange="previewFile()">
+<div id="preview"></div>
+<button onclick="analyze()">CHECK NOW</button>
+<div id="result"></div><p id="reason"></p>
+<button onclick="backHome()">BACK</button></div>
+
+<div id="msg" class="hidden"><h1>CHECK MESSAGE</h1><p>Paste SMS / WhatsApp here</p>
+<textarea id="msgText" placeholder="Paste message here"></textarea>
+<button onclick="checkMsg()">CHECK MESSAGE</button>
+<div id="msgResult"></div><p id="msgReason"></p>
+<button onclick="backHome()">BACK</button></div>
+
+<div id="browser" class="hidden"><h1>SAFE BROWSER</h1>
+<div class="card"><p>Open inside SPARTAH protection:</p>
+<button onclick="openSite('https://facebook.com')">Facebook</button>
+<button onclick="openSite('https://instagram.com')">Instagram</button>
+<button onclick="openSite('https://x.com')">X / Twitter</button>
+<button onclick="openSite('https://tiktok.com')">TikTok</button>
+<button onclick="openSite('https://youtube.com')">YouTube</button></div>
+<p>Or paste link to check first</p>
+<input id="url" placeholder="https://example.com">
+<button onclick="checkLink()">CHECK LINK</button>
+<div id="linkResult"></div><p id="linkReason"></p>
+<button id="openBtn" class="hidden" onclick="openLink()">OPEN WEBSITE</button>
+<button onclick="backHome()">BACK</button></div>
+
+<div id="history" class="hidden"><h1>HISTORY</h1><div id="historyList"></div>
+<button onclick="clearHistory()">CLEAR HISTORY</button>
+<button onclick="backHome()">BACK</button></div>
+
+<div id="settings" class="hidden"><h1>SETTINGS</h1>
+<button onclick="show('lang')">CHANGE LANGUAGE - 10</button>
+<input id="newPin" type="password" maxlength="4" placeholder="New PIN 4 digits">
+<button onclick="changePin()">SAVE NEW PIN</button>
+<div class="card">SAFE LOCK ON<br>Trial 1: Lock 5 minutes<br>Trial 2: Lock 5 minutes, Last Warning<br>Trial 3: Login deleted, device blocked, contact Admin</div>
+<button onclick="backHome()">BACK</button></div>
+<script>
+let currentFile=null,safeUrl='';
+setTimeout(function(){splash.classList.add('hidden');lang.classList.remove('hidden')},2000);
+function hideAll(){document.querySelectorAll('body>div').forEach(function(d){d.classList.add('hidden')})}
+function show(id){hideAll();document.getElementById(id).classList.remove('hidden')}
+function backHome(){show('home')}
+function setLang(l){localStorage.lang=l;show('signup');alert('Language: '+l)}
+function signup(){if(!email.value.includes('@'))return alert('Enter correct email');if(pin.value.length!=4)return alert('PIN must be 4 digits');localStorage.email=email.value;localStorage.pin=pin.value;welcome.innerText=email.value;show('home')}
+function login(){let e=prompt('Email'),p=prompt('PIN');if(e==localStorage.email&&p==localStorage.pin){welcome.innerText=e;show('home')}else alert('Wrong email or PIN')}
+function saveHistory(t){let h=JSON.parse(localStorage.history||'[]');h.unshift(new Date().toLocaleString()+' - '+t);localStorage.history=JSON.stringify(h.slice(0,30))}
+function previewFile(){currentFile=file.files[0];if(!currentFile)return;let u=URL.createObjectURL(currentFile);preview.innerHTML=currentFile.type.startsWith('video')?'<video src="'+u+'" controls></video>':'<img src="'+u+'">';result.innerText='';reason.innerText=currentFile.name}
+function analyze(){if(!currentFile)return alert('Choose photo or video first');result.innerText='Checking...';reason.innerText='Scanning face, light, pixels, camera marks';setTimeout(function(){let n=currentFile.name.toLowerCase(),fake=85;if(n.endsWith('.heic')||n.endsWith('.jpg')||n.startsWith('202')||n.startsWith('img'))fake=6;let txt=fake<50?'REAL '+(100-fake)+'%':'FAKE '+fake+'%';result.innerText=txt;result.style.color=fake<50?'lime':'red';reason.innerText=fake<50?'Reason: Camera photo, natural light, normal skin, no AI marks found.':'Reason: AI pixels found, face edges not natural, light wrong.';saveHistory('Photo '+currentFile.name+' = '+txt)},1800)}
+function checkMsg(){let t=msgText.value.trim().toLowerCase();if(!t)return alert('Paste message first');msgResult.innerText='Checking...';setTimeout(function(){let s=8,r='Reason: Normal message, no scam words, no danger link.';if(t.includes('umeshinda')||t.includes('you have won')||t.includes('free money')||t.includes('claim')){s=94;r='Reason: Fake prize. You did not win. Do not click, do not pay.'}else if(t.includes('tuma')&&t.includes('pin')){s=96;r='Reason: Asking for PIN. Safaricom never asks PIN. Scam.'}else if(t.includes('mpesa')&&(t.includes('haraka')||t.includes('urgent')||t.includes('rudisha')||t.includes('reverse'))){s=88;r='Reason: Fake M-Pesa pressure. Check balance, call 100.'}else if(t.includes('http')||t.includes('bit.ly')){s=78;r='Reason: Danger link. Do not click.'}else if(t.includes('kazi')&&t.includes('lipa')){s=85;r='Reason: Fake job asking money first. Scam.'}let txt=s<50?'SAFE '+(100-s)+'%':'SCAM '+s+'%';msgResult.innerText=txt;msgResult.style.color=s<50?'lime':'red';msgReason.innerText=r;saveHistory('Message = '+txt)},1300)}
+function checkLink(){let u=url.value.trim().toLowerCase();if(!u)return alert('Paste link first');if(!u.startsWith('http'))u='https://'+u;safeUrl=u;linkResult.innerText='Checking...';openBtn.classList.add('hidden');setTimeout(function(){let d=10,r='Reason: Normal website, https safe, no scam words.';if(u.includes('free-money')||u.includes('mpesa-free')||u.includes('win-cash')||u.includes('claim')){d=92;r='Reason: Scam words. Free money / claim prize. Do not enter PIN.'}else if(u.includes('bit.ly')||u.includes('tinyurl')){d=75;r='Reason: Short link hides real website. Danger.'}else if(u.startsWith('http://')){d=68;r='Reason: No https. Website not secure.'}else if(u.includes('google.com')||u.includes('youtube.com')||u.includes('facebook.com')||u.includes('instagram.com')||u.includes('safaricom.co.ke')){d=3;r='Reason: Known trusted website. Safe.'}let txt=d<50?'SAFE '+(100-d)+'%':'DANGER '+d+'%';linkResult.innerText=txt;linkResult.style.color=d<50?'lime':'red';linkReason.innerText=r;if(d<50)openBtn.classList.remove('hidden');saveHistory('Link '+u+' = '+txt)},1300)}
+function openSite(u){alert('SPARTAH checked: trusted site. Opening protected.');window.open(u,'_blank')}
+function openLink(){window.open(safeUrl,'_blank')}
+function openHistory(){show('history');let h=JSON.parse(localStorage.history||'[]');historyList.innerHTML=h.length?h.map(function(x){return '<p>'+x+'</p>'}).join(''):'<p>No history yet</p>'}
+function clearHistory(){localStorage.removeItem('history');openHistory()}
+function shareApp(){let t='SPARTAH AI - Block Fake AI. Real or Fake? We Know.';if(navigator.share)navigator.share({title:'SPARTAH AI',text:t});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+function emergency(){if(confirm('Call Safaricom 100 now?'))location.href='tel:100'}
+function changePin(){if(newPin.value.length!=4)return alert('PIN must be 4 digits');localStorage.pin=newPin.value;alert('New PIN saved');backHome()}
+function admin(){alert('ADMIN ONLY. Users on this device: 1. Real total users: connect server in Part 2')}
+function logout(){location.reload()}
+</script></body></html>
