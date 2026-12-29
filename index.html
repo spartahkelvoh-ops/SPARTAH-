@@ -161,4 +161,12 @@ function challenge(){let a=['touch left ear','show 3 fingers','turn head left th
 <script>
 function emergency(){document.getElementById('er').innerHTML='1. Call Safaricom 100 / your bank NOW, ask freeze/reverse<br>2. Change M-Pesa PIN + bank password on official app<br>3. Screenshot number, message, transaction code<br>4. Report police / DCI, keep evidence<br>5. Do NOT send more money to recover money = second scam'}
 function shareWarn(){let t=encodeURIComponent('⚠️ SPARTAH WARNING: Never send OTP/PIN/money from urgent message. Call old saved number. Live video challenge first. Check here: https://spartahkelvoh-ops.github.io/SPARTAH-/');window.open('https://wa.me/?text='+t)}
+</script><div style="padding:20px;background:#000;color:#fff;text-align:center">
+<h2 style="color:red">MAKE REPORT TEXT</h2>
+<textarea id="rp" style="width:100%;height:80px" placeholder="Scam number + message + amount + transaction code"></textarea>
+<button onclick="makeReport()" style="width:100%;padding:16px;background:red;color:#fff;border:none;border-radius:12px;font-size:18px">MAKE REPORT</button>
+<div id="rr" style="margin:15px;text-align:left;white-space:pre-wrap"></div>
+</div>
+<script>
+function makeReport(){let t=document.getElementById('rp').value;let d=new Date().toLocaleString();document.getElementById('rr').innerText='SPARTAH SCAM REPORT\nDate: '+d+'\nDetails: '+t+'\nI did not authorize / I was tricked. Please freeze number/account and help reverse. Evidence screenshots attached.';navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('rr').innerText);alert('Report copied. Paste to police / Safaricom / bank')}
 </script></body></html>
