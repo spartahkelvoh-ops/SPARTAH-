@@ -134,4 +134,13 @@ async function scan(){let file=document.getElementById('f').files[0];if(!file){a
 </div>
 <script>
 function check2(){let t=document.getElementById('n').value.toLowerCase();let k=[];['new number','mum','save this number','registration fee','training fee','no interview','salary daily','whatsapp job','send id','send photo id','voice note urgent','i am in hospital','send money now'].forEach(w=>{if(t.includes(w))k.push(w)});let foreign=/\+(?!254)/.test(t);if(foreign)k.push('foreign number');document.getElementById('nr').innerHTML=k.length?'🔴 DANGER: '+k.join(', ')+'<br>Call old saved number. Ask family secret question. Live video challenge.':'🟡 UNVERIFIED No proof. Call back official/old number yourself.'}
+</script><div style="padding:20px;background:#000;color:#fff;text-align:center">
+<h2 style="color:red">CHECK LOAN / INVESTMENT</h2>
+<textarea id="l" style="width:100%;height:80px" placeholder="Paste loan or investment offer"></textarea>
+<button onclick="check3()" style="width:100%;padding:16px;background:red;color:#fff;border:none;border-radius:12px;font-size:18px">CHECK LOAN</button>
+<div id="lr" style="margin:15px"></div>
+<button onclick="alert('Copy scam number/message, report in WhatsApp/M-Pesa app, then BLOCK')" style="width:100%;padding:14px;background:#fff;color:red;border:none;border-radius:12px;font-size:16px">🚨 REPORT + BLOCK GUIDE</button>
+</div>
+<script>
+function check3(){let t=document.getElementById('l').value.toLowerCase();let k=[];['processing fee','insurance fee','loan approved','no crb','double money','profit daily','crypto profit','send 500 get','investment group','guaranteed profit'].forEach(w=>{if(t.includes(w))k.push(w)});document.getElementById('lr').innerHTML=k.length?'🔴 DANGER LOAN/INVESTMENT SCAM: '+k.join(', ')+'<br>Real loan deducts fee from loan, never pay first to personal number.':'🟡 UNVERIFIED Check lender in official app / CBK list yourself.'}
 </script></body></html>
