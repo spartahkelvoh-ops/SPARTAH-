@@ -188,4 +188,25 @@ if(/won|winner|prize|bonus|free money|double/.test(s))add(15,'Too-good reward ba
 if(/\+(?!254)\d{7,}/.test(s))add(15,'Foreign number pattern');
 if(score>100)score=100;let verdict=score>=60?'🔴 HIGH DANGER':score>=30?'🟠 SUSPICIOUS':'🟡 UNVERIFIED, no strong scam pattern';
 document.getElementById('v2r').innerHTML='<b style="font-size:22px">'+verdict+'</b><br><b>Risk Score: '+score+'/100</b><br><br>'+(why.length?why.join('<br>'):'No major red flags found, still verify official source yourself')+'<br><br><b>Action:</b> Do not click, do not pay, do not share code. Contact official number/app yourself, or call old saved family number.'}
-</script></body></html>
+</script>
+<div style="padding:20px;background:#000;color:#fff;text-align:center;border:3px solid red">
+<h2 style="color:red">🔴 SPARTAH ONE BRAIN</h2>
+<textarea id="one" style="width:100%;height:120px" placeholder="Paste ANYTHING: message, number, link, job, loan, voice note text"></textarea>
+<button onclick="oneBrain()" style="width:100%;padding:20px;background:red;color:#fff;border:none;border-radius:14px;font-size:20px;font-weight:bold">ANALYZE ALL LAYERS</button>
+<div id="oner" style="margin:15px;text-align:left;line-height:1.7"></div>
+</div>
+<script>
+function oneBrain(){let t=document.getElementById('one').value;let s=t.toLowerCase();let score=0;let layers=[];function add(layer,p,m){score+=p;layers.push('<b>'+layer+':</b> '+m+' +'+p)}
+if(/otp|pin|password|verification code/.test(s))add('SECRET',35,'Asking OTP/PIN');
+if(/urgent|immediately|expires|blocked|suspended|haraka/.test(s))add('PRESSURE',15,'Urgency / fear');
+if(/send money|tuma pesa|processing fee|registration fee|pay first/.test(s))add('MONEY',25,'Pay first pattern');
+if(/bit\.ly|tinyurl|https?:\/\//.test(s))add('LINK',20,'External link');
+if(/safaric0m|mp3sa|fake|verify account/.test(s))add('IMPERSONATION',25,'Brand impersonation pattern');
+if(/new number|namba mpya|mum|son|daughter|voice/.test(s))add('FAMILY/VOICE',20,'Family identity claim, do live challenge + call old number');
+if(/loan approved|no crb|double money|guaranteed profit|crypto profit/.test(s))add('LOAN/INVEST',25,'Loan/investment bait');
+if(/job|vacancy|hiring|work from home/.test(s)&&/fee|pay|send/.test(s))add('JOB',25,'Job asking fee');
+if(/dont tell|do not tell|secret|usimwambie/.test(s))add('SECRECY',20,'Secrecy manipulation');
+let nums=t.match(/\+?\d[\d\s-]{7,}\d/g)||[];nums.forEach(n=>{let d=n.replace(/\D/g,'');if(n.trim().startsWith('+')&&!n.trim().startsWith('+254'))add('NUMBER',30,'Foreign number '+n);if(n.trim().startsWith('+254')&&d.length!=12)add('NUMBER',30,'Fake +254 length '+n)});
+if(score>100)score=100;let v=score>=60?'🔴 HIGH DANGER':score>=30?'🟠 SUSPICIOUS':'🟡 UNVERIFIED';
+document.getElementById('oner').innerHTML='<b style="font-size:24px">'+v+'</b><br><b>Total Risk: '+score+'/100</b><br><br>'+(layers.length?layers.join('<br>'):'No strong layer triggered, still verify official source')+'<br><br><b>ONE ACTION:</b> Stop. Do not click/pay/share code. Verify through official app or old saved number. Family claim = live video challenge.'}
+                                                                                                                                                            </script></body></html>
