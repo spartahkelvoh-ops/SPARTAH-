@@ -126,4 +126,12 @@ function scanPhoto(e){let f=e.target.files[0];if(!f)return;photoResult.innerText
 <script>
 function check(){let t=document.getElementById('b').value.toLowerCase();let k=[];['otp','pin','password','urgent','won','prize','bit.ly','verify','send money','registration fee','double'].forEach(w=>{if(t.includes(w))k.push(w)});document.getElementById('r').innerHTML=k.length?'🔴 DANGER SCAM: '+k.join(', ')+' Do NOT click or send money':'🟡 UNVERIFIED No official proof. Open official app yourself'}
 async function scan(){let file=document.getElementById('f').files[0];if(!file){alert('Choose photo');return}let buf=await file.arrayBuffer();let txt=new TextDecoder('latin1').decode(buf.slice(0,500000)).toLowerCase();let p=[];if(txt.includes('c2pa'))p.push('C2PA ✅');if(txt.includes('exif'))p.push('Camera Signature ✅');['samsung','iphone','tecno','infinix'].forEach(w=>{if(txt.includes(w))p.push(w)});document.getElementById('s').innerHTML=p.length>=2?'🟢 REAL PROOF '+p.join(', '):'🔴 NO REAL PROOF Zero Trust AI/Unverified'}
+</script><div style="padding:20px;background:#000;color:#fff;text-align:center">
+<h2 style="color:red">CHECK NUMBER / JOB / VOICE</h2>
+<textarea id="n" style="width:100%;height:80px" placeholder="Paste number, job advert, or voice message text"></textarea>
+<button onclick="check2()" style="width:100%;padding:16px;background:red;color:#fff;border:none;border-radius:12px;font-size:18px">CHECK NOW</button>
+<div id="nr" style="margin:15px"></div>
+</div>
+<script>
+function check2(){let t=document.getElementById('n').value.toLowerCase();let k=[];['new number','mum','save this number','registration fee','training fee','no interview','salary daily','whatsapp job','send id','send photo id','voice note urgent','i am in hospital','send money now'].forEach(w=>{if(t.includes(w))k.push(w)});let foreign=/\+(?!254)/.test(t);if(foreign)k.push('foreign number');document.getElementById('nr').innerHTML=k.length?'🔴 DANGER: '+k.join(', ')+'<br>Call old saved number. Ask family secret question. Live video challenge.':'🟡 UNVERIFIED No proof. Call back official/old number yourself.'}
 </script></body></html>
