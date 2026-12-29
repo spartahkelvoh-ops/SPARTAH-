@@ -209,4 +209,10 @@ if(/dont tell|do not tell|secret|usimwambie/.test(s))add('SECRECY',20,'Secrecy m
 let nums=t.match(/\+?\d[\d\s-]{7,}\d/g)||[];nums.forEach(n=>{let d=n.replace(/\D/g,'');if(n.trim().startsWith('+')&&!n.trim().startsWith('+254'))add('NUMBER',30,'Foreign number '+n);if(n.trim().startsWith('+254')&&d.length!=12)add('NUMBER',30,'Fake +254 length '+n)});
 if(score>100)score=100;let v=score>=60?'🔴 HIGH DANGER':score>=30?'🟠 SUSPICIOUS':'🟡 UNVERIFIED';
 document.getElementById('oner').innerHTML='<b style="font-size:24px">'+v+'</b><br><b>Total Risk: '+score+'/100</b><br><br>'+(layers.length?layers.join('<br>'):'No strong layer triggered, still verify official source')+'<br><br><b>ONE ACTION:</b> Stop. Do not click/pay/share code. Verify through official app or old saved number. Family claim = live video challenge.'}
+                                                                                                                                                            </script><script>
+let oldOne=oneBrain;
+oneBrain=function(){oldOne();let t=document.getElementById('one').value.trim();let extra='';let d=t.replace(/\D/g,'');
+if(/^0[17]\d{8} $/.test(t.replace(/[\s-]/g,'')))extra='🇰🇪 NUMBER LAYER: Valid 07/01 Kenyan format, identity still unverified. Check M-Pesa name before PIN.'; if(/^[5-9]\d{4,6}$/.test(t))extra='🏪 NUMBER LAYER: Looks like Till/Paybill. Business name must match expected name before PIN.';
+if(/^2540/.test(d))extra='🔴 NUMBER LAYER: 254 followed by 0 = fake format trick.';
+if(extra)document.getElementById('oner').innerHTML+='<br><br>'+extra}
                                                                                                                                                             </script></body></html>
