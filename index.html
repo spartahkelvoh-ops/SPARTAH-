@@ -151,4 +151,14 @@ function check3(){let t=document.getElementById('l').value.toLowerCase();let k=[
 </div>
 <script>
 function challenge(){let a=['touch left ear','show 3 fingers','turn head left then right','say today date backwards','hold spoon near face','wave with right hand'];let b=['red','blue','seven','mango','river','star'];let x=a[Math.floor(Math.random()_a.length)];let y=b[Math.floor(Math.random()_b.length)];document.getElementById('cr').innerHTML='🟡 SAY THIS NOW:<br><b>'+x+' + say word '+y+'</b><br><br>Real person does it live in 5 seconds.<br>AI clone / recording fails = 🔴 BLOCK<br>Also ask family secret only real family knows.'}
+</script>
+<div style="padding:20px;background:#000;color:#fff;text-align:center">
+<h2 style="color:red">🚨 I SENT MONEY / OTP</h2>
+<button onclick="emergency()" style="width:100%;padding:16px;background:red;color:#fff;border:none;border-radius:12px;font-size:18px">SHOW EMERGENCY STEPS</button>
+<div id="er" style="margin:15px;text-align:left"></div>
+<button onclick="shareWarn()" style="width:100%;padding:14px;background:#25D366;color:#fff;border:none;border-radius:12px;font-size:16px">SHARE WARNING TO FAMILY</button>
+</div>
+<script>
+function emergency(){document.getElementById('er').innerHTML='1. Call Safaricom 100 / your bank NOW, ask freeze/reverse<br>2. Change M-Pesa PIN + bank password on official app<br>3. Screenshot number, message, transaction code<br>4. Report police / DCI, keep evidence<br>5. Do NOT send more money to recover money = second scam'}
+function shareWarn(){let t=encodeURIComponent('⚠️ SPARTAH WARNING: Never send OTP/PIN/money from urgent message. Call old saved number. Live video challenge first. Check here: https://spartahkelvoh-ops.github.io/SPARTAH-/');window.open('https://wa.me/?text='+t)}
 </script></body></html>
