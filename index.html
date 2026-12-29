@@ -215,4 +215,12 @@ oneBrain=function(){oldOne();let t=document.getElementById('one').value.trim();l
 if(/^0[17]\d{8} $/.test(t.replace(/[\s-]/g,'')))extra='🇰🇪 NUMBER LAYER: Valid 07/01 Kenyan format, identity still unverified. Check M-Pesa name before PIN.'; if(/^[5-9]\d{4,6}$/.test(t))extra='🏪 NUMBER LAYER: Looks like Till/Paybill. Business name must match expected name before PIN.';
 if(/^2540/.test(d))extra='🔴 NUMBER LAYER: 254 followed by 0 = fake format trick.';
 if(extra)document.getElementById('oner').innerHTML+='<br><br>'+extra}
+                                                                                                                                                            </script><script>
+window.addEventListener('load',function(){
+let box=document.getElementById('one').parentElement;
+document.body.insertBefore(box,document.body.firstChild);
+document.querySelectorAll('textarea,button').forEach(function(el){
+if(el.id!='one'&&el.innerText!='ANALYZE ALL LAYERS'){el.style.display='none'}
+});
+});
                                                                                                                                                             </script></body></html>
