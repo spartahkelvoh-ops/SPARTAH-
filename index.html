@@ -143,4 +143,12 @@ function check2(){let t=document.getElementById('n').value.toLowerCase();let k=[
 </div>
 <script>
 function check3(){let t=document.getElementById('l').value.toLowerCase();let k=[];['processing fee','insurance fee','loan approved','no crb','double money','profit daily','crypto profit','send 500 get','investment group','guaranteed profit'].forEach(w=>{if(t.includes(w))k.push(w)});document.getElementById('lr').innerHTML=k.length?'🔴 DANGER LOAN/INVESTMENT SCAM: '+k.join(', ')+'<br>Real loan deducts fee from loan, never pay first to personal number.':'🟡 UNVERIFIED Check lender in official app / CBK list yourself.'}
+</script><div style="padding:20px;background:#000;color:#fff;text-align:center">
+<h2 style="color:red">AI VOICE / FAMILY CHECK</h2>
+<p>Person asking money? Give them this random challenge live on video call.</p>
+<button onclick="challenge()" style="width:100%;padding:16px;background:red;color:#fff;border:none;border-radius:12px;font-size:18px">GENERATE LIVE CHALLENGE</button>
+<div id="cr" style="margin:15px;font-size:18px"></div>
+</div>
+<script>
+function challenge(){let a=['touch left ear','show 3 fingers','turn head left then right','say today date backwards','hold spoon near face','wave with right hand'];let b=['red','blue','seven','mango','river','star'];let x=a[Math.floor(Math.random()_a.length)];let y=b[Math.floor(Math.random()_b.length)];document.getElementById('cr').innerHTML='🟡 SAY THIS NOW:<br><b>'+x+' + say word '+y+'</b><br><br>Real person does it live in 5 seconds.<br>AI clone / recording fails = 🔴 BLOCK<br>Also ask family secret only real family knows.'}
 </script></body></html>
