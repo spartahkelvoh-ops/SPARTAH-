@@ -169,4 +169,23 @@ function shareWarn(){let t=encodeURIComponent('⚠️ SPARTAH WARNING: Never sen
 </div>
 <script>
 function makeReport(){let t=document.getElementById('rp').value;let d=new Date().toLocaleString();document.getElementById('rr').innerText='SPARTAH SCAM REPORT\nDate: '+d+'\nDetails: '+t+'\nI did not authorize / I was tricked. Please freeze number/account and help reverse. Evidence screenshots attached.';navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('rr').innerText);alert('Report copied. Paste to police / Safaricom / bank')}
+</script>
+<div style="padding:20px;background:#050505;color:#fff;text-align:center;border-top:3px solid red">
+<h2 style="color:red">🧠 SPARTAH BRAIN V2</h2>
+<textarea id="v2" style="width:100%;height:110px" placeholder="Paste full suspicious message, link, job, loan, anything"></textarea>
+<button onclick="brain2()" style="width:100%;padding:18px;background:red;color:#fff;border:none;border-radius:12px;font-size:19px;font-weight:bold">ANALYZE DEEP</button>
+<div id="v2r" style="margin:15px;text-align:left;line-height:1.6"></div>
+</div>
+<script>
+function brain2(){let t=document.getElementById('v2').value;let s=t.toLowerCase();let score=0;let why=[];function add(p,m){score+=p;why.push(m+' +'+p)}
+if(/bit\.ly|tinyurl|t\.me|wa\.me\/\d|https?:\/\//.test(s))add(20,'Link present, real banks rarely send action links');
+if(/safaric0m|mp3sa|m-pesa._verify|safaricom._bonus|kcb._verify|equity._verify/.test(s))add(30,'Possible brand impersonation / fake spelling');
+if(/urgent|immediately|now now|expires|last chance|account blocked|suspended/.test(s))add(15,'Urgency pressure to stop you thinking');
+if(/otp|pin|password|code sent/.test(s))add(35,'Asking secret code, never share');
+if(/send money|tuma pesa|pay fee|processing fee|registration fee/.test(s))add(25,'Money requested first');
+if(/dont tell|do not tell|secret|usimwambie/.test(s))add(20,'Secrecy instruction, classic manipulation');
+if(/won|winner|prize|bonus|free money|double/.test(s))add(15,'Too-good reward bait');
+if(/\+(?!254)\d{7,}/.test(s))add(15,'Foreign number pattern');
+if(score>100)score=100;let verdict=score>=60?'🔴 HIGH DANGER':score>=30?'🟠 SUSPICIOUS':'🟡 UNVERIFIED, no strong scam pattern';
+document.getElementById('v2r').innerHTML='<b style="font-size:22px">'+verdict+'</b><br><b>Risk Score: '+score+'/100</b><br><br>'+(why.length?why.join('<br>'):'No major red flags found, still verify official source yourself')+'<br><br><b>Action:</b> Do not click, do not pay, do not share code. Contact official number/app yourself, or call old saved family number.'}
 </script></body></html>
