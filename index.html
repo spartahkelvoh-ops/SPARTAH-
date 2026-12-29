@@ -113,4 +113,33 @@ function openSafe(u){window.open(u,'_blank')}
 function scanNow(){let t=prompt('Paste post text or link to scan AI / REAL');if(!t)return;let s=10;let x=t.toLowerCase();['free money','claim','pin','otp','winner','haraka','send money','deepfake'].forEach(w=>{if(x.includes(w))s+=25});if(s>60)alert('AI / SCAM RISK '+s+'% Do not trust');else if(s>30)alert('SUSPICIOUS '+s+'% Check source');else alert('LIKELY REAL '+(100-s)+'% No scam signs')}
 function scanPhoto(e){let f=e.target.files[0];if(!f)return;photoResult.innerText='Scanning...';setTimeout(()=>{let s=f.size%40+20;photoResult.innerText=s>45?'AI RISK '+s+'% Check hands eyes text':'LIKELY REAL '+(100-s)+'% No strong AI signs'},1200)}
 </script>
-</body></html>
+<script>
+function spartahBrain(t){t=(t||'').toString();let s=t.toLowerCase();let score=0;let why=[];function add(p,m){score+=p;why.push(m+' +'+p)}
+if(/otp|pin|password|verification code/.test(s))add(35,'SECRET: asking OTP/PIN/password');
+if(/urgent|immediately|expires|blocked|suspended|haraka|account locked/.test(s))add(15,'PRESSURE: urgency/fear');
+if(/send money|tuma pesa|processing fee|registration fee|pay first|deposit first/.test(s))add(25,'MONEY: pay first');
+if(/bit\.ly|tinyurl|t\.me|wa\.me\/\d/.test(s))add(20,'LINK: shortened/hidden link');
+if(/safaric0m|mp3sa|faceb00k|g00gle|verify account|login now/.test(s))add(25,'IMPERSONATION: fake brand/login');
+if(/new number|namba mpya|mum|mom|son|daughter|voice note/.test(s))add(20,'FAMILY/VOICE: verify live + call old number');
+if(/loan approved|no crb|double money|guaranteed profit|crypto profit|investment return/.test(s))add(25,'LOAN/INVEST: bait promise');
+if(/job|vacancy|hiring|work from home/.test(s)&&/fee|pay|send|deposit/.test(s))add(25,'JOB: job asking fee');
+if(/dont tell|do not tell|secret|usimwambie/.test(s))add(20,'SECRECY: isolation trick');
+let nums=t.match(/\+?\d[\d\s-]{7,}\d/g)||[];nums.forEach(n=>{let d=n.replace(/\D/g,'');if(n.trim().startsWith('+')&&!n.trim().startsWith('+254'))add(30,'NUMBER: foreign '+n.trim());if(n.trim().startsWith('+254')&&d.length!=12)add(30,'NUMBER: fake +254 length');if(/^2540/.test(d))add(25,'NUMBER: 2540 fake format')});
+if(/https?:\/\//.test(s)&&!/(facebook\.com|youtube\.com|google\.com|instagram\.com|tiktok\.com|safaricom\.co\.ke|ecitizen\.go\.ke)/.test(s))add(20,'LINK: unknown domain, not official safe list');
+if(score>100)score=100;let v=score>=60?'🔴 HIGH DANGER':score>=30?'🟠 SUSPICIOUS':'🟡 UNVERIFIED';
+let out=v+'\nRisk: '+score+'/100\n'+(why.length?why.join('\n'):'No strong layer triggered, still verify official source')+'\nACTION: Stop. No click, no pay, no code. Verify official app/old number.';
+localStorage.setItem('spartahLast',out);return out}
+function brainAll(){let vals=[...document.querySelectorAll('textarea,input')].map(e=>e.value).filter(Boolean).join(' ');let out=spartahBrain(vals||document.body.innerText.slice(0,500));
+document.querySelectorAll('[id_=result i],[id_=reason i]').forEach(e=>e.innerText=out);alert(out)}
+let _analyze=window.analyze,_checkMsg=window.checkMsg,_checkLink=window.checkLink,_openSafe=window.openSafe,_setLang=window.setLang;
+window.analyze=function(){brainAll();if(_analyze)try{_analyze()}catch(e){}};
+window.checkMsg=function(){brainAll();if(_checkMsg)try{_checkMsg()}catch(e){}};
+window.checkLink=function(){brainAll();if(_checkLink)try{_checkLink()}catch(e){}};
+window.openSafe=function(u){let out=spartahBrain(u||'');if(out.includes('HIGH DANGER')){alert(out);return}if(_openSafe)return _openSafe(u);if(u)window.open(u,'_blank')};
+window.setLang=function(l){localStorage.setItem('spartahLang',l);if(_setLang)return _setLang(l)};
+document.addEventListener('click',function(e){let b=e.target.closest('button');if(!b)return;let txt=b.innerText.toUpperCase();
+if(/EMERGENCY/.test(txt))alert('🚨 SPARTAH BRAIN\n'+(localStorage.getItem('spartahLast')||'No analysis yet')+'\n1 Stop payment 2 Call Safaricom/bank official 3 Change PIN/password 4 Screenshot evidence');
+if(/HISTORY/.test(txt))alert(localStorage.getItem('spartahLast')||'No history yet, run a check first');
+if(/SHARE/.test(txt)&&navigator.share)navigator.share({title:'SPARTAH',text:localStorage.getItem('spartahLast')||'Check before you pay: '+location.href});
+},true);
+  </script></body></html>
