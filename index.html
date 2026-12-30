@@ -125,7 +125,7 @@ if(/loan approved|no crb|double money|guaranteed profit|crypto profit|investment
 if(/job|vacancy|hiring|work from home/.test(s)&&/fee|pay|send|deposit/.test(s))add(25,'JOB: job asking fee');
 if(/dont tell|do not tell|secret|usimwambie/.test(s))add(20,'SECRECY: isolation trick');
 let nums=t.match(/\+?\d[\d\s-]{7,}\d/g)||[];nums.forEach(n=>{let d=n.replace(/\D/g,'');if(n.trim().startsWith('+')&&!n.trim().startsWith('+254'))add(30,'NUMBER: foreign '+n.trim());if(n.trim().startsWith('+254')&&d.length!=12)add(30,'NUMBER: fake +254 length');if(/^2540/.test(d))add(25,'NUMBER: 2540 fake format')});
-if(/https?:\/\//.test(s)&&!/(facebook\.com|youtube\.com|google\.com|instagram\.com|tiktok\.com|safaricom\.co\.ke|ecitizen\.go\.ke)/.test(s))add(20,'LINK: unknown domain, not official safe list');
+s=s.replace(/https?:\/\/spartahkelvoh-ops\.github\.io\S*/g,'');if(/https?:\/\//.test(s)&&!/(facebook\.com|youtube\.com|google\.com|instagram\.com|tiktok\.com|safaricom\.co\.ke|ecitizen\.go\.keecitizen\.go\.ke|spartahkelvoh-ops\.github\.io))/.test(s))add(20,'LINK: unknown domain, not official safe list');
 if(score>100)score=100;let v=score>=60?'🔴 HIGH DANGER':score>=30?'🟠 SUSPICIOUS':'🟡 UNVERIFIED';
 let out=v+'\nRisk: '+score+'/100\n'+(why.length?why.join('\n'):'No strong layer triggered, still verify official source')+'\nACTION: Stop. No click, no pay, no code. Verify official app/old number.';
 localStorage.setItem('spartahLast',out);return out}
