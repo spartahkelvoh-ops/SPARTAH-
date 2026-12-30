@@ -135,7 +135,8 @@ let _analyze=window.analyze,_checkMsg=window.checkMsg,_checkLink=window.checkLin
 window.analyze=function(){brainAll();if(_analyze)try{_analyze()}catch(e){}};
 window.checkMsg=function(){brainAll();if(_checkMsg)try{_checkMsg()}catch(e){}};
 window.checkLink=function(){brainAll();if(_checkLink)try{_checkLink()}catch(e){}};
-window.openSafe=function(u){let out=spartahBrain(u||'');if(out.includes('HIGH DANGER')){alert(out);return}if(_openSafe)return _openSafe(u);if(u)window.open(u,'_blank')};
+window.openSafe=function(u){let out=spartahBrain(u||'');if(out.includes('HIGH DANGER')){alert(out);return}if(_openSafe)return _openSafe(u);if(u)window.open(u,'_blank')};window.scanNow=function(){let t=prompt('Paste post text or link to scan AI / REAL');if(t)alert(spartahBrain(t))};
+window.scanNow=function(){let t=prompt('Paste post text or link to scan AI / REAL');if(t)alert(spartahBrain(t))};
 window.setLang=function(l){localStorage.setItem('spartahLang',l);if(_setLang)return _setLang(l)};
 document.addEventListener('click',function(e){let b=e.target.closest('button');if(!b)return;let txt=b.innerText.toUpperCase();
 if(/EMERGENCY/.test(txt))alert('🚨 SPARTAH BRAIN\n'+(localStorage.getItem('spartahLast')||'No analysis yet')+'\n1 Stop payment 2 Call Safaricom/bank official 3 Change PIN/password 4 Screenshot evidence');
