@@ -144,4 +144,6 @@ if(/EMERGENCY/.test(txt))alert('🚨 SPARTAH BRAIN\n'+(localStorage.getItem('spa
 if(/HISTORY/.test(txt))alert(localStorage.getItem('spartahLast')||'No history yet, run a check first');
 if(/SHARE/.test(txt)&&navigator.share)navigator.share({title:'SPARTAH',text:localStorage.getItem('spartahLast')||'Check before you pay: '+location.href});
 },true);
+document.addEventListener('click',e=>{if(e.target.textContent.includes('🛡')){e.stopImmediatePropagation();e.preventDefault();let t=prompt('Paste post text or link to scan AI / REAL');if(t)alert(spartahBrain(t))}},true);    
+  
   </script></body></html>
