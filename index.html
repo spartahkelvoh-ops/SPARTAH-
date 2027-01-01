@@ -146,4 +146,7 @@ if(/SHARE/.test(txt)&&navigator.share)navigator.share({title:'SPARTAH',text:loca
 },true);
 document.addEventListener('click',e=>{if(e.target.textContent.includes('🛡')){e.stopImmediatePropagation();e.preventDefault();let t=prompt('Paste post text or link to scan AI / REAL');if(t)alert(spartahBrain(t))}},true);    
   
+async function signatureScan(){let f=document.getElementById('file').files[0];if(!f)return 'Signature: no file';let b=await f.arrayBuffer();let t=new TextDecoder('latin1').decode(new Uint8Array(b.slice(0,800000))).toLowerCase();let p=[],a=[];if(t.includes('exif'))p.push('Camera Signature EXIF ✅');if(t.includes('c2pa')||t.includes('content credentials'))p.push('C2PA Passport ✅');['samsung','iphone','apple','tecno','infinix','xiaomi','google pixel'].forEach(w=>{if(t.includes(w))p.push('Real Camera '+w+' ✅')});['midjourney','dall-e','stable diffusion','firefly','synthid','ai generated'].forEach(w=>{if(t.includes(w))a.push(w)});if(a.length)return '🔴 SIGNATURE: AI MADE\nFound: '+a.join(', ');if(p.length>=2)return '🟢 SIGNATURE: REAL PROOF\n'+p.join('\n');if(p.length==1)return '🟡 SIGNATURE: UNVERIFIED\n'+p.join('\n');return '🔴 SIGNATURE: NO REAL PROOF\nNo Camera Signature, No C2PA\nZero Trust: Treat as AI / Unverified'}let _check=window.check;window.check=async function(){await _check();document.getElementById('out').textContent+='\n\n'+await signatureScan()};
+
+
   </script></body></html>
